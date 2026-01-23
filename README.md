@@ -3,8 +3,13 @@
 A comprehensive, automated merit-based admission application built with vanilla PHP, MySQL, and Tailwind CSS. This system manages the entire admission lifecycle—from student applications and school selection to algorithmic selection and final reporting.
 
 > **Note:** This project handles dynamic base paths automatically, making it easy to deploy on any server or subdirectory.
+<<<<<<< HEAD
 
 ![Dashboard Preview](public/preview.png)
+=======
+<img width="1767" height="893" alt="image" src="https://github.com/user-attachments/assets/556fa17a-09ba-4a31-ace8-b6da891112cd" />
+
+>>>>>>> 58bdb7d8c75d3a9f97d256e252baa40d83eacbb6
 
 ## 🚀 Key Features
 
