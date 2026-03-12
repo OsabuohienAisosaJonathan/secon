@@ -29,7 +29,7 @@
 
     <div class="header">
         <?php if ($schoolInfo && !empty($schoolInfo['logo'])): ?>
-            <img src="/SECON/public/<?php echo htmlspecialchars($schoolInfo['logo']); ?>" alt="School Logo" class="logo">
+            <img src="<?= BASE_URL ?>/<?php echo htmlspecialchars($schoolInfo['logo']); ?>" alt="School Logo" class="logo">
             <div class="title"><?php echo htmlspecialchars($schoolInfo['name']); ?></div>
         <?php else: ?>
             <div class="title">Secondary School Admission Report</div>

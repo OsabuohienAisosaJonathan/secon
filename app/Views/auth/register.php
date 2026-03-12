@@ -9,7 +9,7 @@
         </div>
     <?php endif; ?>
 
-    <form action="/SECON/public/register" method="POST">
+    <form action="<?= BASE_URL ?>/register" method="POST">
         <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
             <input
@@ -74,7 +74,7 @@
     </form>
     <p class="mt-4 text-center text-sm text-gray-600">
         Already have an account? 
-        <a href="/SECON/public/login" class="text-indigo-600 hover:underline">
+        <a href="<?= BASE_URL ?>/login" class="text-indigo-600 hover:underline">
             Login here
         </a>
     </p>

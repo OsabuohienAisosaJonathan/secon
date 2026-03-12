@@ -15,6 +15,11 @@
             <span class="block sm:inline"><?php echo $error; ?></span>
         </div>
     <?php endif; ?>
+    <?php if (isset($_GET['msg'])): ?>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <span class="block sm:inline"><?php echo htmlspecialchars($_GET['msg']); ?></span>
+        </div>
+    <?php endif; ?>
 
     <form action="<?php echo BASE_URL; ?>/login" method="POST">
         <div class="mb-4">

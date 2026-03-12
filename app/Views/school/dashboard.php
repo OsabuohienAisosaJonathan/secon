@@ -83,10 +83,16 @@
     </div>
 
     <!-- Web Header -->
+    <?php if (isset($_GET['msg'])): ?>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4 no-print" role="alert">
+            <span class="block sm:inline"><?php echo htmlspecialchars($_GET['msg']); ?></span>
+        </div>
+    <?php endif; ?>
+
     <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 no-print">
         <div class="flex items-center gap-4">
             <?php if (!empty($school['logo'])): ?>
-                <img src="/SECON/public/<?php echo htmlspecialchars($school['logo']); ?>" alt="Logo" class="w-16 h-16 object-contain bg-white rounded-lg shadow-sm border p-1">
+                <img src="<?= BASE_URL ?>/<?php echo htmlspecialchars($school['logo']); ?>" alt="Logo" class="w-16 h-16 object-contain bg-white rounded-lg shadow-sm border p-1">
             <?php else: ?>
                 <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold text-2xl">
                     <?php echo substr($school['name'], 0, 1); ?>
@@ -139,7 +145,7 @@
                         <tr class="hover:bg-gray-50 transition-colors">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <?php if (!empty($student['passport_photo'])): ?>
-                                    <img src="/SECON/public/<?php echo htmlspecialchars($student['passport_photo']); ?>" alt="Photo" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
+                                    <img src="<?= BASE_URL ?>/<?php echo htmlspecialchars($student['passport_photo']); ?>" alt="Photo" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm">
                                 <?php else: ?>
                                     <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs font-bold">
                                         <?php echo substr($student['student_name'], 0, 1); ?>

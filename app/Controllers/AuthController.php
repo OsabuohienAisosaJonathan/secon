@@ -34,7 +34,7 @@ class AuthController extends Controller {
         // Insert User
         $stmt = $db->prepare("INSERT INTO users (email, password, role) VALUES (:email, :password, :role)");
         if ($stmt->execute(['email' => $email, 'password' => $hashed_password, 'role' => $role])) {
-            $this->redirect(BASE_URL . '/login');
+            $this->redirect(BASE_URL . '/login?msg=Registration successful. Please login.');
         } else {
             $this->view('auth/register', ['error' => 'Registration failed']);
         }
@@ -88,11 +88,11 @@ class AuthController extends Controller {
             $_SESSION['name'] = $user['username'] ?? 'User';
 
             if ($user['role'] === 'admin') {
-                $this->redirect(BASE_URL . '/admin/dashboard');
+                $this->redirect(BASE_URL . '/admin/dashboard?msg=Welcome back, Admin');
             } elseif ($user['role'] === 'school_admin') {
-                $this->redirect(BASE_URL . '/school/dashboard'); 
+                $this->redirect(BASE_URL . '/school/dashboard?msg=Welcome back'); 
             } else {
-                $this->redirect(BASE_URL . '/dashboard');
+                $this->redirect(BASE_URL . '/dashboard?msg=Login successful');
             }
         } else {
             $this->view('auth/login', ['error' => 'Invalid credentials']);

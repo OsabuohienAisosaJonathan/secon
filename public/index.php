@@ -3,11 +3,15 @@
 session_start();
 
 // Define Base URL dynamically
+// Define Base URL dynamically
 // This handles running in root, subfolders (SECON), or public_html
-$scriptDir = dirname($_SERVER['SCRIPT_NAME']);
+// $scriptDir = dirname($_SERVER['SCRIPT_NAME']);
 // Normalize Windows paths and ensure no trailing slash
-$scriptDir = str_replace('\\', '/', $scriptDir);
-define('BASE_URL', rtrim($scriptDir, '/'));
+// $scriptDir = str_replace('\\', '/', $scriptDir);
+// define('BASE_URL', rtrim($scriptDir, '/'));
+
+// HARDCODED BASE URL AS REQUESTED BY USER
+define('BASE_URL', '/public');
 
 // Autoload Core Classes
 require_once '../app/Config/Database.php';

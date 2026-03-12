@@ -23,7 +23,7 @@
         <div id="content-overview" class="block">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-2xl font-bold text-gray-800">System Overview</h3>
-                <form action="/SECON/public/admin/run-admission" method="POST" onsubmit="return confirm('Execute Admission Algorithm?');">
+                <form action="<?= BASE_URL ?>/admin/run-admission" method="POST" onsubmit="return confirm('Execute Admission Algorithm?');">
                     <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded shadow transition">
                         Run Admission Algorithm
                     </button>
@@ -184,7 +184,7 @@
                                 </td>
                                 <td class="px-4 py-3 flex gap-2">
                                     <?php if ($app['status'] !== 'admitted'): ?>
-                                        <form action="/SECON/public/admin/admit-application" method="POST" onsubmit="return confirm('Admit this student?');">
+                                        <form action="<?= BASE_URL ?>/admin/admit-application" method="POST" onsubmit="return confirm('Admit this student?');">
                                             <input type="hidden" name="application_id" value="<?php echo $app['id']; ?>">
                                             <button type="submit" class="text-green-600 hover:text-green-900" title="Admit">
                                                  <i data-lucide="check" class="w-5 h-5"></i>
@@ -193,7 +193,7 @@
                                     <?php endif; ?>
                                     
                                     <?php if ($app['status'] !== 'rejected'): ?>
-                                        <form action="/SECON/public/admin/reject-application" method="POST" onsubmit="return confirm('Reject this student? They will be able to re-upload documents.');">
+                                        <form action="<?= BASE_URL ?>/admin/reject-application" method="POST" onsubmit="return confirm('Reject this student? They will be able to re-upload documents.');">
                                             <input type="hidden" name="application_id" value="<?php echo $app['id']; ?>">
                                             <button type="submit" class="text-red-600 hover:text-red-900" title="Reject / Request Re-upload">
                                                  <i data-lucide="x" class="w-5 h-5"></i>
@@ -260,7 +260,7 @@
                                 </button>
                                 
                                 <!-- Suspend/Activate Form -->
-                                <form action="/SECON/public/admin/suspend-school" method="POST" class="flex-1" onsubmit="return confirm('Change status?');">
+                                <form action="<?= BASE_URL ?>/admin/suspend-school" method="POST" class="flex-1" onsubmit="return confirm('Change status?');">
                                     <input type="hidden" name="school_id" value="<?php echo $school['id']; ?>">
                                     <?php if (($school['status'] ?? 'active') === 'suspended'): ?>
                                         <input type="hidden" name="status" value="active">
@@ -272,7 +272,7 @@
                                 </form>
 
                                 <!-- Delete Form -->
-                                <form action="/SECON/public/admin/delete-school" method="POST" class="flex-1" onsubmit="return confirm('WARNING: Delete this school? This will remove ALL associated applications.');">
+                                <form action="<?= BASE_URL ?>/admin/delete-school" method="POST" class="flex-1" onsubmit="return confirm('WARNING: Delete this school? This will remove ALL associated applications.');">
                                     <input type="hidden" name="school_id" value="<?php echo $school['id']; ?>">
                                     <input type="hidden" name="user_id" value="<?php echo $school['user_id'] ?? ''; ?>">
                                     <button type="submit" class="w-full py-2 bg-red-50 text-red-700 font-semibold rounded hover:bg-red-100 transition text-sm">Delete</button>
@@ -293,7 +293,7 @@
                         <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
                 </div>
-                <form action="/SECON/public/admin/store-school" method="POST" enctype="multipart/form-data" class="p-6">
+                <form action="<?= BASE_URL ?>/admin/store-school" method="POST" enctype="multipart/form-data" class="p-6">
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-2">School Name</label>
                         <input type="text" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g. Demonstration Secondary School">
@@ -338,7 +338,7 @@
                         <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
                 </div>
-                <form action="/SECON/public/admin/update-school" method="POST" enctype="multipart/form-data" class="p-6">
+                <form action="<?= BASE_URL ?>/admin/update-school" method="POST" enctype="multipart/form-data" class="p-6">
                     <input type="hidden" name="school_id" id="edit_school_id">
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-2">School Name</label>
@@ -405,7 +405,7 @@
             <h3 class="text-2xl font-bold text-gray-800 mb-6">System Reports</h3>
             <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
                 <h4 class="font-semibold text-lg mb-4 text-indigo-700">Generate Custom Report</h4>
-                <form action="/SECON/public/admin/export-report" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <form action="<?= BASE_URL ?>/admin/export-report" method="POST" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">Application Status</label>
                         <select name="status" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
@@ -439,10 +439,10 @@
                         <input type="text" name="lga" placeholder="All Areas (Leave Empty)" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div class="md:col-span-3 flex justify-end gap-4">
-                         <button type="submit" formaction="/SECON/public/admin/export-report-pdf" formtarget="_blank" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold shadow flex items-center gap-2">
+                         <button type="submit" formaction="<?= BASE_URL ?>/admin/export-report-pdf" formtarget="_blank" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold shadow flex items-center gap-2">
                              <i data-lucide="printer" class="w-5 h-5"></i> Export PDF / Print
                         </button>
-                        <button type="submit" formaction="/SECON/public/admin/export-report" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold shadow flex items-center gap-2">
+                        <button type="submit" formaction="<?= BASE_URL ?>/admin/export-report" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold shadow flex items-center gap-2">
                              <i data-lucide="download" class="w-5 h-5"></i> Export CSV
                         </button>
                     </div>
@@ -456,8 +456,9 @@
         <!-- School Access Tab -->
         <div id="content-access" class="hidden">
              <h3 class="text-2xl font-bold text-gray-800 mb-6">School Access Credentials</h3>
-             <div class="bg-white rounded-lg shadowoverflow-hidden border border-gray-200">
-                <table class="min-w-full bg-white">
+             <div class="bg-white rounded-lg shadow overflow-hidden border border-gray-200">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">School Name</th>
@@ -563,7 +564,7 @@
         const passportImg = document.getElementById('doc_passport');
         const noPassport = document.getElementById('no_passport');
         if (passport) {
-            passportImg.src = '/SECON/public/' + passport;
+            passportImg.src = '<?= BASE_URL ?>/' + passport;
             passportImg.classList.remove('hidden');
             noPassport.classList.add('hidden');
         } else {
@@ -575,7 +576,7 @@
         const resultContainer = document.getElementById('result_link_container');
         const noResult = document.getElementById('no_result');
         if (result) {
-            resultLink.href = '/SECON/public/' + result;
+            resultLink.href = '<?= BASE_URL ?>/' + result;
             resultContainer.classList.remove('hidden');
             noResult.classList.add('hidden');
         } else {

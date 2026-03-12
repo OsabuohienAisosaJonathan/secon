@@ -4,7 +4,7 @@ class AdminController extends Controller {
 
     private function checkAdmin() {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
-            $this->redirect('/SECON/public/login');
+            $this->redirect(BASE_URL . '/login');
         }
     }
 
@@ -141,7 +141,7 @@ class AdminController extends Controller {
         }
 
         // Redirect back with message
-        $this->redirect('/SECON/public/admin/dashboard?msg=' . urlencode(implode(' | ', $log)));
+        $this->redirect(BASE_URL . '/admin/dashboard?msg=' . urlencode(implode(' | ', $log)));
     }
 
     private function processAdmissionBatch($db, $school, $choiceLevel, &$log) {
@@ -259,9 +259,9 @@ class AdminController extends Controller {
 
             $stmt = $db->prepare($sql);
             if ($stmt->execute($params)) {
-                $this->redirect('/SECON/public/admin/dashboard?msg=School updated successfully');
+                $this->redirect(BASE_URL . '/admin/dashboard?msg=School updated successfully');
             } else {
-                $this->redirect('/SECON/public/admin/dashboard?msg=Failed to update school');
+                $this->redirect(BASE_URL . '/admin/dashboard?msg=Failed to update school');
             }
         }
     }

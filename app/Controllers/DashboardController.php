@@ -4,7 +4,7 @@ class DashboardController extends Controller {
 
     public function index() {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'applicant') {
-            $this->redirect('/SECON/public/login');
+            $this->redirect(BASE_URL . '/login');
         }
 
         $userId = $_SESSION['user_id'];

@@ -73,7 +73,7 @@
                     </div>
                 <?php endif; ?>
 
-                <form action="/SECON/public/apply" method="POST" enctype="multipart/form-data">
+                <form action="<?= BASE_URL ?>/apply" method="POST" enctype="multipart/form-data">
                     <div class="grid md:grid-cols-2 gap-4 mb-4">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>

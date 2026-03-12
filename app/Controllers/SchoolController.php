@@ -4,7 +4,7 @@ class SchoolController extends Controller {
 
     private function checkSchoolAdmin() {
         if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'school_admin') {
-            $this->redirect('/SECON/public/login');
+            $this->redirect(BASE_URL . '/login');
         }
     }
 

@@ -71,10 +71,10 @@
         </div>
 
         <div class="flex gap-4 justify-center">
-            <a href="/SECON/public/register" class="px-8 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold text-decoration-none">
+            <a href="<?= BASE_URL ?>/register" class="px-8 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold text-decoration-none">
                 Register New Account
             </a>
-            <a href="/SECON/public/login" class="px-8 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 font-semibold text-decoration-none">
+            <a href="<?= BASE_URL ?>/login" class="px-8 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 font-semibold text-decoration-none">
                 Login to Portal
             </a>
         </div>

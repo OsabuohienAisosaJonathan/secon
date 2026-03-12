@@ -5,7 +5,7 @@
         <h2>School Admission Application</h2>
         <p>Please fill out your details and select a school.</p>
         
-        <form action="/SECON/public/apply" method="POST">
+        <form action="<?= BASE_URL ?>/apply" method="POST">
             
             <h3 style="margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Personal Information</h3>
             

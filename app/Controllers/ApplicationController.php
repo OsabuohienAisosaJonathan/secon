@@ -4,7 +4,7 @@ class ApplicationController extends Controller {
 
     public function create() {
         if (!isset($_SESSION['user_id'])) {
-            $this->redirect('/SECON/public/login');
+            $this->redirect(BASE_URL . '/login');
         }
 
         $db = Database::getInstance()->getConnection();
@@ -27,7 +27,7 @@ class ApplicationController extends Controller {
 
     public function store() {
         if (!isset($_SESSION['user_id'])) {
-            $this->redirect('/SECON/public/login');
+            $this->redirect(BASE_URL . '/login');
         }
 
         $db = Database::getInstance()->getConnection();
@@ -84,7 +84,7 @@ class ApplicationController extends Controller {
             $checkApp = $db->prepare("SELECT id, status FROM applications WHERE applicant_id = ? AND status != 'rejected'");
             $checkApp->execute([$applicantId]);
             if ($checkApp->fetch()) {
-                 $this->redirect('/SECON/public/dashboard?error=' . urlencode('You have already submitted an application. Re-application is not allowed unless your previous application was rejected.'));
+                 $this->redirect(BASE_URL . '/dashboard?error=' . urlencode('You have already submitted an application. Re-application is not allowed unless your previous application was rejected.'));
                  return;
             }
 
@@ -153,7 +153,7 @@ class ApplicationController extends Controller {
                         $finalSchoolId = $db->lastInsertId();
                     }
                 } else {
-                    $this->redirect('/SECON/public/dashboard?error=' . urlencode('Please specify the school name for Choice ' . $level));
+                    $this->redirect(BASE_URL . '/dashboard?error=' . urlencode('Please specify the school name for Choice ' . $level));
                     return;
                 }
             }
@@ -164,7 +164,7 @@ class ApplicationController extends Controller {
             $sch = $checkSch->fetch();
             
             if ($sch && !empty($sch['application_deadline']) && strtotime($sch['application_deadline']) < time()) {
-                 $this->redirect('/SECON/public/dashboard?error=' . urlencode("Application for {$sch['name']} is closed. Deadline passed."));
+                 $this->redirect(BASE_URL . '/dashboard?error=' . urlencode("Application for {$sch['name']} is closed. Deadline passed."));
                  return;
             }
 
@@ -177,6 +177,6 @@ class ApplicationController extends Controller {
             $stmt->execute([$applicantId, $finalSchoolId, (string)$level]);
         }
 
-        $this->redirect('/SECON/public/dashboard?msg=' . urlencode('Application submitted successfully!'));
+        $this->redirect(BASE_URL . '/dashboard?msg=' . urlencode('Application submitted successfully!'));
     }
 }
